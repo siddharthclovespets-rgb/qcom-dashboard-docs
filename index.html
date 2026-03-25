@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>QCOM E2E Stage Legend</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; padding: 24px; color: #222; margin: 0; }
+  h2 { margin: 0 0 16px 0; font-size: 15px; color: #444; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── Callouts ── */
+  .callouts { display: flex; gap: 12px; margin-bottom: 20px; }
+  .callout { flex: 1; border-radius: 8px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; }
+  .callout.blue   { background: #EBF4FF; border-left: 4px solid #4A90D9; }
+  .callout.green  { background: #EDFAF2; border-left: 4px solid #27AE60; }
+  .callout-icon { font-size: 24px; line-height: 1; }
+  .callout-body { flex: 1; }
+  .callout-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .callout.blue   .callout-title { color: #2A6DB5; }
+  .callout.green  .callout-title { color: #1E8449; }
+  .callout-text { font-size: 13px; color: #444; line-height: 1.6; }
+  .callout-text strong { color: #222; }
+
+  /* ── Stage cards ── */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stage-group { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .stage-header { display: flex; align-items: center; padding: 11px 16px; font-weight: 700; font-size: 14px; color: white; }
+  .stage-header .code { font-size: 18px; font-weight: 800; margin-right: 12px; min-width: 32px; }
+  .stage-header .sla { margin-left: auto; font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.22); padding: 3px 9px; border-radius: 10px; }
+  .sub-stages { padding: 4px 0; }
+  .sub-row { display: flex; align-items: center; padding: 8px 16px 8px 20px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+  .sub-row:last-child { border-bottom: none; }
+  .sub-code { font-weight: 700; min-width: 42px; font-size: 12px; }
+  .arrow { color: #ccc; margin: 0 8px; font-size: 11px; }
+  .label { color: #555; flex: 1; }
+  .badge { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 8px; white-space: nowrap; margin-left: 8px; }
+  .badge-pharma { background: #FDE8F5; color: #9B2D7A; }
+  .badge-wh { background: #FFF0E0; color: #C05A00; }
+  .s1 .stage-header { background: #4A90D9; }  .s1 .sub-code { color: #4A90D9; }
+  .s2 .stage-header { background: #E8762C; }  .s2 .sub-code { color: #E8762C; }
+  .s3 .stage-header { background: #27AE60; }  .s3 .sub-code { color: #27AE60; }
+  .s4 .stage-header { background: #8E44AD; }  .s4 .sub-code { color: #8E44AD; }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 2px solid #e0e0e0; margin: 28px 0; }
+
+  /* ── User Manual ── */
+  .manual-title { font-size: 15px; font-weight: 700; color: #444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .manual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .manual-card { background: white; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .manual-card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .manual-card-title span { font-size: 15px; }
+  .manual-item { font-size: 13px; color: #444; line-height: 1.7; padding: 3px 0; border-bottom: 1px solid #f5f5f5; display: flex; align-items: baseline; gap: 8px; }
+  .manual-item:last-child { border-bottom: none; }
+  .manual-item .dot { width: 6px; height: 6px; border-radius: 50%; background: #ccc; flex-shrink: 0; margin-top: 6px; }
+  .manual-item .dot.red    { background: #E74C3C; }
+  .manual-item .dot.amber  { background: #F39C12; }
+  .manual-item .dot.green  { background: #27AE60; }
+  .manual-item .dot.blue   { background: #4A90D9; }
+  .manual-item strong { color: #222; }
+  .full-width { grid-column: 1 / -1; }
+
+  /* ── Fine print ── */
+  .fine-print { margin-top: 10px; padding: 10px 12px; background: #FFFBF0; border-left: 3px solid #F39C12; border-radius: 0 6px 6px 0; }
+  .fine-print-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #B7770D; margin-bottom: 4px; }
+  .fine-print-text { font-size: 12px; color: #666; line-height: 1.6; }
+  .fine-print-text strong { color: #444; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  STAGE LEGEND  (frozen — do not edit)       -->
+<!-- ═══════════════════════════════════════════ -->
+
+<h2>QCOM E2E Tracking — Stage Legend</h2>
+
+<div class="callouts">
+  <div class="callout blue">
+    <div class="callout-icon">🏭</div>
+    <div class="callout-body">
+      <div class="callout-title">S2 excludes non-warehouse hours (23:00 – 06:00 IST)</div>
+      <div class="callout-text">All S2 metrics and sub-stages <strong>only count time within 06:00–23:00 IST</strong>. Time outside warehouse operating hours is excluded from S2 calculations. S1, S3 and S4 use full 24×7 elapsed time.</div>
+    </div>
+  </div>
+  <div class="callout green">
+    <div class="callout-icon">💊</div>
+    <div class="callout-body">
+      <div class="callout-title">S1c applies to pharma orders only</div>
+      <div class="callout-text">The <strong>Pharma Hold</strong> sub-stage is only populated for orders where <strong>is_pharma = 1</strong>. A blank or zero value for S1c on non-pharma orders is <strong>expected — not missing data</strong>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="cols">
+  <div class="stage-group s1">
+    <div class="stage-header"><span class="code">S1</span>Upstream Processing<span class="sla">SLA: 90s</span></div>
+    <div class="sub-stages">
+      <div class="sub-row"><span class="sub-code">S1a</span><span class="arrow">→</span><span class="label">Shopify Order Created → ERP Order Created</span></div>
+      <div class="sub-row"><span class="sub-code">S1b</span><span class="arrow">→</span><span class="label">ERP Order Created → ERP DN Created</span></div>
+      <div class="sub-row"><span class="sub-code">S1c</span><span class="arrow">→</span><span class="label">ERP DN Created → Pharma Unhold</span><span class="badge badge-pharma">Pharma only</span></div>
+      <div class="sub-row"><span class="sub-code">S1d</span><span class="arrow">→</span><span class="label">Pharma Unhold / ERP DN → ER DN Sync</span></div>
+    </div>
+  </div>
+  <div class="stage-group s2">
+    <div class="stage-header"><span class="code">S2</span>Warehouse Execution<span class="sla">SLA: 180s</span></div>
+    <div class="sub-stages">
+      <div class="sub-row"><span class="sub-code">S2a</span><span class="arrow">→</span><span class="label">ER DN Sync → Picker Assigned</span><span class="badge badge-wh">Wh. hrs only</span></div>
+      <div class="sub-row"><span class="sub-code">S2b</span><span class="arrow">→</span><span class="label">Picker Assigned → Picking Started</span><span class="badge badge-wh">Wh. hrs only</span></div>
+      <div class="sub-row"><span class="sub-code">S2c</span><span class="arrow">→</span><span class="label">Picking Started → Picking Ended (first RFP)</span><span class="badge badge-wh">Wh. hrs only</span></div>
+    </div>
+  </div>
+  <div class="stage-group s3">
+    <div class="stage-header"><span class="code">S3</span>Shipping Readiness<span class="sla">SLA: 30s</span></div>
+    <div class="sub-stages">
+      <div class="sub-row"><span class="sub-code">S3a</span><span class="arrow">→</span><span class="label">Picking Ended (first RFP) → AWB Generated</span></div>
+      <div class="sub-row"><span class="sub-code">S3b</span><span class="arrow">→</span><span class="label">AWB Generated → AWB ER Sync</span></div>
+    </div>
+  </div>
+  <div class="stage-group s4">
+    <div class="stage-header"><span class="code">S4</span>Last Mile<span class="sla">SLA: 1500s</span></div>
+    <div class="sub-stages">
+      <div class="sub-row"><span class="sub-code">S4a</span><span class="arrow">→</span><span class="label">AWB ER Sync → Delivery Started</span></div>
+      <div class="sub-row"><span class="sub-code">S4b</span><span class="arrow">→</span><span class="label">Delivery Started → RAD</span></div>
+      <div class="sub-row"><span class="sub-code">S4c</span><span class="arrow">→</span><span class="label">RAD → Delivered</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  USER MANUAL                                -->
+<!-- ═══════════════════════════════════════════ -->
+
+<hr class="divider">
+<div class="manual-title">Dashboard User Manual</div>
+
+<div class="manual-grid">
+
+  <div class="manual-card">
+    <div class="manual-card-title"><span>📅</span> Data Coverage</div>
+    <div class="manual-item"><div class="dot blue"></div><div><strong>Start date:</strong> 11 Mar 2026 — data before this date is not available</div></div>
+    <div class="manual-item"><div class="dot blue"></div><div><strong>Refreshed daily</strong> — figures reflect orders placed up to the previous day (IST)</div></div>
+    <div class="manual-item"><div class="dot amber"></div><div><strong>3PL orders only</strong> — in-house fulfilment orders are excluded from this dashboard</div></div>
+  </div>
+
+  <div class="manual-card">
+    <div class="manual-card-title"><span>🔒</span> Filters Always Applied</div>
+    <div class="manual-item"><div class="dot red"></div><div><strong>Cancelled orders excluded</strong> — DNs with status "Cancel" do not appear in any metric</div></div>
+    <div class="manual-item"><div class="dot red"></div><div><strong>Return orders excluded</strong> — reverse logistics DNs are filtered out across all pages</div></div>
+    <div class="manual-item"><div class="dot green"></div><div>These filters are permanent — they cannot be overridden using the date or store controls</div></div>
+  </div>
+
+  <div class="manual-card">
+    <div class="manual-card-title"><span>⚠️</span> Breach Metric</div>
+    <div class="manual-item"><div class="dot amber"></div><div>An order is marked as <strong>breached only if it has a Promised Delivery Time (EDD)</strong> set at order creation</div></div>
+    <div class="manual-item"><div class="dot amber"></div><div>Orders <strong>without an EDD are never counted as breached</strong>, regardless of how long they took</div></div>
+    <div class="manual-item"><div class="dot blue"></div><div>Stage delay metrics (S1–S4) are calculated for <strong>all orders</strong> irrespective of EDD availability</div></div>
+    <div class="manual-item"><div class="dot red"></div><div><strong>How a breach is identified:</strong> The order's journey progress is tracked using the latest available event — delivery completion if available, otherwise the most recent milestone reached (e.g. AWB sync, RAD). If this latest known event time exceeds the EDD, the order is flagged as breached. <em>In-flight orders without a delivery timestamp are therefore still assessed for breach.</em></div></div>
+    <div class="manual-item"><div class="dot red"></div><div><strong>How the problematic stage is identified:</strong> Each stage's time is compared against its SLA threshold (S1: 90s, S2: 180s, S3: 30s, S4: 1500s). Any stage exceeding its threshold is flagged. The stage with the <strong>highest excess over its SLA</strong> is marked as the primary breach driver (<em>Max Delay Stage</em>). Multiple stages can breach simultaneously — all are captured in <em>Breach Stages</em></div></div>
+    <div class="fine-print">
+      <div class="fine-print-label">📡 EDD Quality Monitoring</div>
+      <div class="fine-print-text">Orders with a missing EDD are actively monitored. The target is to keep <strong>null EDDs under 5% of total DNs per day</strong>. This is tracked on a <strong>rolling 7-day basis</strong> with a 24-hour alerting cadence to ensure breach coverage remains representative.</div>
+    </div>
+  </div>
+
+  <div class="manual-card">
+    <div class="manual-card-title"><span>🚩</span> Known Data Flags</div>
+    <div class="manual-item"><div class="dot amber"></div><div><strong>S4 metrics currently unavailable</strong> — Last Mile sub-stages will populate once delivery timestamp data is backfilled</div></div>
+  </div>
+
+
+
+</div>
+
+</body>
+</html>
